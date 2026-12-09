@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Spark Christmas Change Restriction</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1527;
+      --panel: #14243d;
+      --panel-border: #2b4160;
+      --text: #f4f7fb;
+      --muted: #aebdd0;
+      --accent: #67d5d0;
+      --warning: #ffc66d;
+      --danger: #ff8b8b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(20px, 4vw, 48px);
+      background: radial-gradient(ellipse at top, #193251 0, var(--page) 58%);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    main { width: min(1100px, 100%); }
+    header { text-align: center; margin: 4px 0 32px; }
+    .eyebrow {
+      color: var(--accent); font-size: .78rem; font-weight: 800;
+      letter-spacing: .2em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
+    .subtitle { color: var(--muted); margin: 12px 0 0; font-size: .98rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .panel {
+      min-height: 245px; padding: clamp(22px, 3vw, 32px);
+      background: linear-gradient(145deg, rgba(25, 45, 72, .98), rgba(17, 32, 53, .98));
+      border: 1px solid var(--panel-border); border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0,0,0,.18);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    h2 { font-size: 1.12rem; margin: 0; font-weight: 750; }
+    .tag { font-size: .68rem; letter-spacing: .1em; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .target { color: var(--muted); font-size: .88rem; margin-top: 9px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .unit { text-align: center; padding: 13px 4px 11px; border-radius: 10px; background: rgba(5, 14, 28, .48); }
+    .number { display: block; font-variant-numeric: tabular-nums; font-size: clamp(1.45rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; }
+    .unit-label { display: block; margin-top: 7px; color: var(--muted); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+    .status { display: none; align-items: center; justify-content: center; min-height: 88px; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 900; letter-spacing: .08em; border-radius: 12px; background: rgba(5,14,28,.5); }
+    .status.active { display: flex; color: var(--danger); }
+    .status.lifted { display: flex; color: var(--accent); }
+    .panel.finished .countdown { display: none; }
+    footer { text-align: center; color: #8194ad; font-size: .78rem; margin-top: 25px; }
+    @media (max-width: 680px) {
+      body { padding: 22px 15px; }
+      header { margin-bottom: 24px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .panel { min-height: 215px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel { animation: rise .45s ease both; }
+      .panel:nth-child(2) { animation-delay: .05s; }
+      .panel:nth-child(3) { animation-delay: .1s; }
+      .panel:nth-child(4) { animation-delay: .15s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Technology Operations and Services</div>
+      <h1>Spark Christmas Change Restriction</h1>
+      <p class="subtitle">Change restriction milestones · New Zealand time</p>
+    </header>
+
+    <section class="grid" aria-label="Change restriction countdowns">
+      <article class="panel" data-target="2026-12-08T07:00:00+13:00" data-status="IN EFFECT" data-kind="active">
+        <div>
+          <div class="panel-top"><h2>Brownout start</h2><span class="tag">Brownout</span></div>
+          <div class="target">8 December 2026 · 7:00 AM</div>
+        </div>
+        <div class="countdown" aria-label="Time remaining">
+          <div class="unit"><span class="number" data-unit="days">00</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" data-unit="hours">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
+        </div>
+        <div class="status" role="status"></div>
+      </article>
+
+      <article class="panel" data-target="2027-01-18T07:00:00+13:00" data-status="LIFTED" data-kind="lifted">
+        <div>
+          <div class="panel-top"><h2>Brownout end</h2><span class="tag">Brownout</span></div>
+          <div class="target">18 January 2027 · 7:00 AM</div>
+        </div>
+        <div class="countdown" aria-label="Time remaining">
+          <div class="unit"><span class="number" data-unit="days">00</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" data-unit="hours">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
+        </div>
+        <div class="status" role="status"></div>
+      </article>
+
+      <article class="panel" data-target="2026-12-18T17:00:00+13:00" data-status="IN EFFECT" data-kind="active">
+        <div>
+          <div class="panel-top"><h2>Blackout start</h2><span class="tag">Blackout</span></div>
+          <div class="target">18 December 2026 · 5:00 PM</div>
+        </div>
+        <div class="countdown" aria-label="Time remaining">
+          <div class="unit"><span class="number" data-unit="days">00</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" data-unit="hours">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
+        </div>
+        <div class="status" role="status"></div>
+      </article>
+
+      <article class="panel" data-target="2027-01-13T07:00:00+13:00" data-status="LIFTED" data-kind="lifted">
+        <div>
+          <div class="panel-top"><h2>Blackout End</h2><span class="tag">Blackout</span></div>
+          <div class="target">13 January 2027 · 7:00 AM</div>
+        </div>
+        <div class="countdown" aria-label="Time remaining">
+          <div class="unit"><span class="number" data-unit="days">00</span><span class="unit-label">Days</span></div>
+          <div class="unit"><span class="number" data-unit="hours">00</span><span class="unit-label">Hours</span></div>
+          <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
+          <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
+        </div>
+        <div class="status" role="status"></div>
+      </article>
+    </section>
+    <footer>Countdowns update automatically · All times shown in New Zealand time</footer>
+  </main>
+  <script>
+    (function () {
+      var panels = document.querySelectorAll('.panel');
+      function updatePanel(panel, now) {
+        var target = new Date(panel.getAttribute('data-target')).getTime();
+        var remaining = target - now;
+        if (remaining <= 0) {
+          panel.classList.add('finished');
+          var status = panel.querySelector('.status');
+          status.textContent = panel.getAttribute('data-status');
+          status.classList.add(panel.getAttribute('data-kind'));
+          return;
+        }
+        var seconds = Math.floor(remaining / 1000);
+        var values = {
+          days: Math.floor(seconds / 86400),
+          hours: Math.floor((seconds % 86400) / 3600),
+          minutes: Math.floor((seconds % 3600) / 60),
+          seconds: seconds % 60
+        };
+        Object.keys(values).forEach(function (unit) {
+          var element = panel.querySelector('[data-unit="' + unit + '"]');
+          element.textContent = unit === 'days' ? String(values[unit]) : String(values[unit]).padStart(2, '0');
+        });
+      }
+      function updateAll() {
+        var now = Date.now();
+        panels.forEach(function (panel) { updatePanel(panel, now); });
+      }
+      updateAll();
+      window.setInterval(updateAll, 1000);
+    }());
+  </script>
+</body>
+</html>
