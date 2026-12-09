@@ -53,8 +53,10 @@
     .number { display: block; font-variant-numeric: tabular-nums; font-size: clamp(1.45rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; }
     .unit-label { display: block; margin-top: 7px; color: var(--muted); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
     .status { display: none; align-items: center; justify-content: center; min-height: 88px; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 900; letter-spacing: .08em; border-radius: 12px; background: rgba(5,14,28,.5); }
-    .status.active { display: flex; color: var(--danger); }
+    .status.active { display: flex; flex-direction: column; color: var(--danger); gap: 8px; padding: 18px 12px; }
     .status.lifted { display: flex; color: var(--accent); }
+    .status-label { display: block; }
+    .elapsed { display: block; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
     .panel.finished .countdown { display: none; }
     footer { text-align: center; color: #8194ad; font-size: .78rem; margin-top: 25px; }
     @media (max-width: 680px) {
@@ -92,7 +94,7 @@
           <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
           <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
         </div>
-        <div class="status" role="status"></div>
+        <div class="status" role="status"><span class="status-label"></span><span class="elapsed" aria-live="off"></span></div>
       </article>
 
       <article class="panel" data-target="2027-01-18T07:00:00+13:00" data-status="LIFTED" data-kind="lifted">
@@ -106,7 +108,7 @@
           <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
           <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
         </div>
-        <div class="status" role="status"></div>
+        <div class="status" role="status"><span class="status-label"></span><span class="elapsed" aria-live="off"></span></div>
       </article>
 
       <article class="panel" data-target="2026-12-18T17:00:00+13:00" data-status="IN EFFECT" data-kind="active">
@@ -120,7 +122,7 @@
           <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
           <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
         </div>
-        <div class="status" role="status"></div>
+        <div class="status" role="status"><span class="status-label"></span><span class="elapsed" aria-live="off"></span></div>
       </article>
 
       <article class="panel" data-target="2027-01-13T07:00:00+13:00" data-status="LIFTED" data-kind="lifted">
@@ -134,7 +136,7 @@
           <div class="unit"><span class="number" data-unit="minutes">00</span><span class="unit-label">Minutes</span></div>
           <div class="unit"><span class="number" data-unit="seconds">00</span><span class="unit-label">Seconds</span></div>
         </div>
-        <div class="status" role="status"></div>
+        <div class="status" role="status"><span class="status-label"></span><span class="elapsed" aria-live="off"></span></div>
       </article>
     </section>
     <footer>Countdowns update automatically · All times shown in New Zealand time</footer>
@@ -148,8 +150,19 @@
         if (remaining <= 0) {
           panel.classList.add('finished');
           var status = panel.querySelector('.status');
-          status.textContent = panel.getAttribute('data-status');
+          var statusLabel = status.querySelector('.status-label');
+          var elapsed = status.querySelector('.elapsed');
+          statusLabel.textContent = panel.getAttribute('data-status');
           status.classList.add(panel.getAttribute('data-kind'));
+          if (panel.getAttribute('data-kind') === 'active') {
+            var elapsedSeconds = Math.max(0, Math.floor((now - target) / 1000));
+            var elapsedDays = Math.floor(elapsedSeconds / 86400);
+            var elapsedHours = Math.floor((elapsedSeconds % 86400) / 3600);
+            var elapsedMinutes = Math.floor((elapsedSeconds % 3600) / 60);
+            var elapsedSecs = elapsedSeconds % 60;
+            elapsed.textContent = 'In effect for ' + elapsedDays + ' day' + (elapsedDays === 1 ? '' : 's') + ' · ' +
+              String(elapsedHours).padStart(2, '0') + ':' + String(elapsedMinutes).padStart(2, '0') + ':' + String(elapsedSecs).padStart(2, '0');
+          }
           return;
         }
         var seconds = Math.floor(remaining / 1000);
